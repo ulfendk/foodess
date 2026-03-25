@@ -1,0 +1,12 @@
+/Users/regin/github/foodess/src/Foodess.Core/bin/Debug/net10.0/Foodess.Core.deps.json
+/Users/regin/github/foodess/src/Foodess.Core/bin/Debug/net10.0/Foodess.Core.dll
+/Users/regin/github/foodess/src/Foodess.Core/bin/Debug/net10.0/Foodess.Core.pdb
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.AssemblyInfoInputs.cache
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.AssemblyInfo.cs
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.csproj.CoreCompileInputs.cache
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.sourcelink.json
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.dll
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/refint/Foodess.Core.dll
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/Foodess.Core.pdb
+/Users/regin/github/foodess/src/Foodess.Core/obj/Debug/net10.0/ref/Foodess.Core.dll

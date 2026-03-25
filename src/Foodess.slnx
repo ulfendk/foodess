@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Foodess.Api/Foodess.Api.csproj" />
+  <Project Path="Foodess.Core/Foodess.Core.csproj" />
+  <Project Path="Foodess.DataImport/Foodess.DataImport.csproj" />
+  <Project Path="Foodess.Infrastructure/Foodess.Infrastructure.csproj" />
+  <Project Path="Foodess.Tests/Foodess.Tests.csproj" />
+  <Project Path="Foodess.Web/Foodess.Web.csproj" />
+</Solution>
