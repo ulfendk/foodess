@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foodess"
+version = "0.1.0"
+description = "Recipe database with nutritional value calculation using DTU Frida data"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.0",
+    "openpyxl>=3.1",
+    "requests>=2.28",
+    "tabulate>=0.9",
+]
+
+[project.scripts]
+foodess = "foodess.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["foodess*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
