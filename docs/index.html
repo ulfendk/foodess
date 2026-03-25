@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodess – Recipe Nutrition Database</title>
+  <meta name="description"
+        content="Browse foods and recipes with full nutritional breakdown,
+                 powered by DTU Frida food composition data." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">🥗 Foodess</div>
+    <div class="tagline">Recipe &amp; nutrition database · DTU Frida data</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Tabs ─────────────────────────────────────────────────────── -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-foods"    role="tab">🔍 Foods</button>
+    <button class="tab-btn"        data-tab="tab-recipes"  role="tab">🍽️ Recipes</button>
+    <button class="tab-btn"        data-tab="tab-about"    role="tab">ℹ️ About</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- Foods tab                                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="tab-foods" class="tab-panel active" role="tabpanel">
+
+    <div class="search-bar">
+      <input id="search-input" type="search" placeholder="Search foods (e.g. chicken, pasta)…"
+             aria-label="Search foods" autocomplete="off" />
+      <button id="search-btn" class="btn btn-primary">Search</button>
+    </div>
+
+    <!-- Food cards grid -->
+    <div id="food-list" class="food-list">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Nutrient detail panel (hidden until a food is selected) -->
+    <div id="nutrient-panel" class="hidden mt-2">
+      <div class="panel-card">
+        <h2 id="panel-title"></h2>
+        <p class="sub" id="panel-subtitle"></p>
+
+        <div class="amount-row">
+          <label for="amount-input">Amount:</label>
+          <input id="amount-input" type="number" min="1" max="9999" value="100" />
+          <span>g</span>
+        </div>
+
+        <table class="nutrient-table">
+          <thead>
+            <tr>
+              <th>Nutrient (DA)</th>
+              <th>Nutrient (EN)</th>
+              <th>Value</th>
+              <th>Unit</th>
+            </tr>
+          </thead>
+          <tbody id="nutrient-tbody"></tbody>
+        </table>
+
+        <p class="mt-2 text-muted" style="font-size:.8rem">
+          Source: Food data (<a href="https://frida.fooddata.dk" target="_blank"
+          rel="noopener">frida.fooddata.dk</a>), National Food Institute, DTU.
+          Sample data for demonstration purposes.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- Recipes tab                                                     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="tab-recipes" class="tab-panel" role="tabpanel">
+
+    <p class="text-muted mt-1" style="margin-bottom:1rem">
+      Sample recipes with full nutritional breakdown per serving.
+      Expand a recipe to see its ingredients and all nutrient values.
+    </p>
+
+    <div id="recipe-list" class="recipe-list">
+      <div class="spinner"></div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- About tab                                                       -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section id="tab-about" class="tab-panel" role="tabpanel">
+
+    <div class="panel-card" style="max-width:720px">
+      <h2 style="margin-bottom:1rem">About Foodess</h2>
+
+      <p>
+        <strong>Foodess</strong> is a recipe database that calculates nutritional values
+        per portion, powered by the
+        <a href="https://frida.fooddata.dk" target="_blank" rel="noopener">
+          DTU Frida food composition database</a>.
+      </p>
+
+      <h3 style="margin:1.25rem 0 .5rem">Features</h3>
+      <ul style="padding-left:1.5rem;line-height:2">
+        <li>Search 1 000+ Danish foods by name (Danish or English) after importing the Frida dataset</li>
+        <li>View complete nutritional breakdown per custom gram amount</li>
+        <li>Build recipes from Frida food items with gram-precise amounts</li>
+        <li>Calculate full nutrition per serving</li>
+        <li>Persistent SQLite database; fully scriptable Python CLI</li>
+      </ul>
+
+      <h3 style="margin:1.25rem 0 .5rem">CLI usage</h3>
+      <pre style="background:var(--clr-bg);padding:1rem;border-radius:var(--radius);
+                  overflow-x:auto;font-size:.85rem;line-height:1.8"># Install
+pip install -e .
+
+# Import Frida dataset (download from frida.fooddata.dk)
+foodess import-frida frida_5.5.xlsx --version 5.5
+
+# Search foods
+foodess food search chicken
+
+# Create a recipe
+foodess recipe add "Pasta Bolognese" --servings 4
+foodess recipe ingredient add 1 --food 876 --amount 400
+foodess recipe nutrition 1</pre>
+
+      <h3 style="margin:1.25rem 0 .5rem">Data source</h3>
+      <p>
+        Food data:
+        <a href="https://frida.fooddata.dk" target="_blank" rel="noopener">
+          frida.fooddata.dk</a>,
+        version 5.5, 2025,
+        National Food Institute, Technical University of Denmark.<br/>
+        <em>The data shown on this page is a small sample for demonstration purposes only.</em>
+      </p>
+
+      <h3 style="margin:1.25rem 0 .5rem">Source code</h3>
+      <p>
+        <a href="https://github.com/ulfendk/foodess" target="_blank" rel="noopener">
+          github.com/ulfendk/foodess</a>
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Foodess · Data: Food data (<a href="https://frida.fooddata.dk" target="_blank"
+  rel="noopener">frida.fooddata.dk</a>), National Food Institute, DTU ·
+  <a href="https://github.com/ulfendk/foodess" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
