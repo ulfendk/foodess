@@ -1,0 +1,362 @@
+/*!
+ * Foodess – minimal, responsive stylesheet
+ */
+
+/* ── Reset & base ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-bg:       #f8f9fa;
+  --clr-surface:  #ffffff;
+  --clr-border:   #dee2e6;
+  --clr-primary:  #2d6a4f;
+  --clr-primary-light: #52b788;
+  --clr-accent:   #74c69d;
+  --clr-text:     #212529;
+  --clr-muted:    #6c757d;
+  --clr-warning:  #f4a261;
+  --radius:       8px;
+  --shadow:       0 2px 8px rgba(0,0,0,.10);
+  --transition:   .2s ease;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a { color: var(--clr-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ────────────────────────────────────────────────────────── */
+header {
+  background: var(--clr-primary);
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+header .logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+header .tagline {
+  font-size: .9rem;
+  opacity: .85;
+}
+
+/* ── Main layout ───────────────────────────────────────────────────── */
+main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* ── Tabs ──────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: .25rem;
+  border-bottom: 2px solid var(--clr-border);
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  padding: .55rem 1.2rem;
+  border: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: .95rem;
+  color: var(--clr-muted);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  top: 2px;
+}
+
+.tab-btn:hover { color: var(--clr-primary); }
+
+.tab-btn.active {
+  color: var(--clr-primary);
+  background: var(--clr-surface);
+  border: 2px solid var(--clr-border);
+  border-bottom-color: var(--clr-surface);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Search bar ────────────────────────────────────────────────────── */
+.search-bar {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: .6rem 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  outline: 2px solid var(--clr-primary-light);
+  border-color: var(--clr-primary);
+}
+
+.btn {
+  padding: .6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: var(--clr-primary);
+  color: #fff;
+}
+
+.btn-primary:hover { background: #245c44; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+}
+
+.btn-ghost:hover { background: var(--clr-bg); }
+
+/* ── Food list ─────────────────────────────────────────────────────── */
+.food-list {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.food-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.food-card:hover, .food-card.selected {
+  border-color: var(--clr-primary-light);
+  box-shadow: 0 0 0 2px var(--clr-accent);
+}
+
+.food-card .food-name { font-weight: 600; }
+.food-card .food-name-en { color: var(--clr-muted); font-size: .88rem; }
+.food-card .food-group-badge {
+  display: inline-block;
+  font-size: .75rem;
+  background: #e9f5ee;
+  color: var(--clr-primary);
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  margin-top: .35rem;
+}
+
+/* ── Nutrient detail panel ─────────────────────────────────────────── */
+#nutrient-panel {
+  margin-top: 1.5rem;
+}
+
+.panel-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-card h2 { margin-bottom: .25rem; }
+.panel-card .sub { color: var(--clr-muted); margin-bottom: 1rem; font-size: .9rem; }
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.amount-row label { font-weight: 500; }
+
+.amount-row input[type="number"] {
+  width: 90px;
+  padding: .4rem .6rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+/* ── Nutrient table ────────────────────────────────────────────────── */
+.nutrient-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+.nutrient-table th {
+  text-align: left;
+  padding: .45rem .5rem;
+  border-bottom: 2px solid var(--clr-border);
+  color: var(--clr-muted);
+  font-weight: 600;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.nutrient-table td {
+  padding: .42rem .5rem;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.nutrient-table tr:last-child td { border-bottom: none; }
+.nutrient-table tr:hover td { background: var(--clr-bg); }
+
+.nutrient-table td:last-child { text-align: right; color: var(--clr-muted); }
+.nutrient-table td:nth-child(3) { text-align: right; font-weight: 500; }
+
+/* key macros get emphasis */
+.nutrient-table tr.macro td { font-weight: 600; }
+
+/* ── Recipe list ───────────────────────────────────────────────────── */
+.recipe-list { display: grid; gap: 1rem; }
+
+.recipe-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.recipe-card header {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  box-shadow: none;
+  display: block;
+  margin-bottom: .75rem;
+}
+
+.recipe-card h2 { font-size: 1.15rem; margin-bottom: .2rem; }
+.recipe-card .meta { color: var(--clr-muted); font-size: .88rem; }
+
+.recipe-card details summary {
+  cursor: pointer;
+  color: var(--clr-primary);
+  font-weight: 500;
+  margin-top: .75rem;
+  user-select: none;
+}
+
+.recipe-card details[open] summary { margin-bottom: .75rem; }
+
+.ingredients-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.ingredients-list li {
+  padding: .25rem 0;
+  border-bottom: 1px solid #f1f3f4;
+  display: flex;
+  justify-content: space-between;
+  font-size: .92rem;
+}
+
+.ingredients-list li:last-child { border-bottom: none; }
+.ingredients-list .ing-amount { color: var(--clr-muted); }
+
+/* ── Macro summary grid ────────────────────────────────────────────── */
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.macro-tile {
+  background: #e9f5ee;
+  border-radius: var(--radius);
+  padding: .65rem .8rem;
+  text-align: center;
+}
+
+.macro-tile .value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--clr-primary);
+}
+
+.macro-tile .label {
+  font-size: .72rem;
+  color: var(--clr-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Empty / error states ──────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--clr-muted);
+}
+
+.empty-state .icon { font-size: 2.5rem; margin-bottom: .5rem; }
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: .8rem;
+  color: var(--clr-muted);
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--clr-border);
+  margin-top: 2rem;
+}
+
+/* ── Loading spinner ───────────────────────────────────────────────── */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--clr-border);
+  border-top-color: var(--clr-primary);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Utility ────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.mt-1 { margin-top: .5rem; }
+.mt-2 { margin-top: 1rem; }
+.text-muted { color: var(--clr-muted); }
+
+/* ── Responsive adjustments ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .macro-grid { grid-template-columns: repeat(3, 1fr); }
+  .food-list { grid-template-columns: 1fr; }
+}
